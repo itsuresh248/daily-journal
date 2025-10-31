@@ -1,10 +1,11 @@
 import { Text, View, Pressable, useColorScheme } from 'react-native';
 import { styled } from 'nativewind';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, useRoute } from 'expo-router';
 import GoogleIcon from './components/icons/GoogleIcon';
 import FacebookIcon from './components/icons/FacebookIcon';
 import AppleIcon from './components/icons/AppleIcon';
+import { useEffect } from 'react';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -12,8 +13,16 @@ const StyledPressable = styled(Pressable);
 
 export default function WelcomeScreen() {
   const router = useRouter();
+  const route = useRoute();
+  const { capture } = route.params || {};
   const colorScheme = useColorScheme();
   const isDarkMode = colorScheme === 'dark';
+
+  useEffect(() => {
+    if (capture) {
+      setTimeout(() => capture('welcome'), 1000);
+    }
+  }, [capture]);
 
   const containerClass = `flex-1 items-center justify-center ${isDarkMode ? 'bg-background-dark' : 'bg-background-light'}`;
   const titleClass = `text-2xl font-bold tracking-tight text-center pb-2 ${isDarkMode ? 'text-white' : 'text-slate-800'}`;
